@@ -175,13 +175,31 @@ input:focus {
 
 .script-groups {
   display: grid;
-  gap: 28px;
+  gap: 34px;
+}
+
+.script-section {
+  display: grid;
+  gap: 12px;
+}
+
+.script-section h3 {
+  margin-bottom: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
 .letter-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
+}
+
+.reference-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.family-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .letter-card {
@@ -361,5 +379,10 @@ input:focus {
 
   .quiz-card {
     min-height: 300px;
+  }
+
+  .family-grid,
+  .reference-grid {
+    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
   }
 }

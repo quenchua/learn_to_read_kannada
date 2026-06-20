@@ -56,15 +56,15 @@ const consonants = [
 ];
 
 const scriptSections = [
-  { title: "Vowels", items: vowels },
-  { title: "Velar Consonants", items: consonants.slice(0, 5) },
-  { title: "Palatal Consonants", items: consonants.slice(5, 10) },
-  { title: "Retroflex Consonants", items: consonants.slice(10, 15) },
-  { title: "Dental Consonants", items: consonants.slice(15, 20) },
-  { title: "Labial Consonants", items: consonants.slice(20, 25) },
-  { title: "Semivowels", items: consonants.slice(25, 29) },
-  { title: "Sibilants and Aspirate", items: consonants.slice(29, 34) },
-  { title: "Compounds", items: consonants.slice(34) },
+  { title: "Vowels", items: vowels, layout: "reference" },
+  { title: "Velar Consonants", items: consonants.slice(0, 5), layout: "family" },
+  { title: "Palatal Consonants", items: consonants.slice(5, 10), layout: "family" },
+  { title: "Retroflex Consonants", items: consonants.slice(10, 15), layout: "family" },
+  { title: "Dental Consonants", items: consonants.slice(15, 20), layout: "family" },
+  { title: "Labial Consonants", items: consonants.slice(20, 25), layout: "family" },
+  { title: "Semivowels", items: consonants.slice(25, 29), layout: "family" },
+  { title: "Sibilants and Aspirate", items: consonants.slice(29, 34), layout: "family" },
+  { title: "Compounds", items: consonants.slice(34), layout: "family" },
 ];
 
 const words = [
@@ -168,7 +168,7 @@ function renderScript() {
   const query = normalizeAnswer(scriptSearch.value);
 
   scriptGroups.innerHTML = "";
-  scriptSections.forEach(({ title, items }) => {
+  scriptSections.forEach(({ title, items, layout }) => {
     const filtered = items.filter((item) => {
       const haystack = normalizeAnswer(`${item.kannada} ${item.english} ${item.sound} ${item.type} ${(item.aliases || []).join(" ")}`);
       return !query || haystack.includes(query) || item.kannada.includes(scriptSearch.value.trim());
@@ -179,9 +179,10 @@ function renderScript() {
     }
 
     const section = document.createElement("section");
+    section.className = "script-section";
     section.innerHTML = `<h3>${title}</h3>`;
     const grid = document.createElement("div");
-    grid.className = "letter-grid";
+    grid.className = `letter-grid ${layout === "family" ? "family-grid" : "reference-grid"}`;
     filtered.forEach((item) => grid.append(letterCard(item)));
     section.append(grid);
     scriptGroups.append(section);
