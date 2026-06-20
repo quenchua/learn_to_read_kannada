@@ -73,7 +73,10 @@
               <button class="icon-button" id="wordSpeak" type="button" aria-label="Play word audio">Listen</button>
             </div>
             <div class="quiz-symbol word" id="wordPrompt">ಅಮ್ಮ</div>
-            <p class="quiz-hint" id="wordMeaning">Meaning: mother</p>
+            <div class="meaning-row">
+              <button class="secondary" id="wordMeaningToggle" type="button" aria-expanded="false" aria-controls="wordMeaning">Show meaning</button>
+              <p class="quiz-hint hidden" id="wordMeaning">Meaning: mother</p>
+            </div>
           </div>
 
           <form class="answer-panel" id="wordForm">

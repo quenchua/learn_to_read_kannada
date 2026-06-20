@@ -55,6 +55,18 @@ const consonants = [
   { kannada: "ಜ್ಞ", english: "jna", aliases: ["gya"], sound: "jna or gya", type: "compound" },
 ];
 
+const scriptSections = [
+  { title: "Vowels", items: vowels },
+  { title: "Velar Consonants", items: consonants.slice(0, 5) },
+  { title: "Palatal Consonants", items: consonants.slice(5, 10) },
+  { title: "Retroflex Consonants", items: consonants.slice(10, 15) },
+  { title: "Dental Consonants", items: consonants.slice(15, 20) },
+  { title: "Labial Consonants", items: consonants.slice(20, 25) },
+  { title: "Semivowels", items: consonants.slice(25, 29) },
+  { title: "Sibilants and Aspirate", items: consonants.slice(29, 34) },
+  { title: "Compounds", items: consonants.slice(34) },
+];
+
 const words = [
   { kannada: "ಅಮ್ಮ", english: "amma", meaning: "mother" },
   { kannada: "ಅಪ್ಪ", english: "appa", meaning: "father" },
@@ -89,6 +101,7 @@ let currentLetter = randomItem(allLetters);
 
 const wordPrompt = document.querySelector("#wordPrompt");
 const wordMeaning = document.querySelector("#wordMeaning");
+const wordMeaningToggle = document.querySelector("#wordMeaningToggle");
 const wordAnswer = document.querySelector("#wordAnswer");
 const wordFeedback = document.querySelector("#wordFeedback");
 const wordForm = document.querySelector("#wordForm");
@@ -153,13 +166,9 @@ function letterCard(item) {
 
 function renderScript() {
   const query = normalizeAnswer(scriptSearch.value);
-  const groups = [
-    ["Vowels", vowels],
-    ["Consonants and Compounds", consonants],
-  ];
 
   scriptGroups.innerHTML = "";
-  groups.forEach(([title, items]) => {
+  scriptSections.forEach(({ title, items }) => {
     const filtered = items.filter((item) => {
       const haystack = normalizeAnswer(`${item.kannada} ${item.english} ${item.sound} ${item.type} ${(item.aliases || []).join(" ")}`);
       return !query || haystack.includes(query) || item.kannada.includes(scriptSearch.value.trim());
@@ -215,6 +224,9 @@ function showWord() {
   currentWord = randomItem(words);
   wordPrompt.textContent = currentWord.kannada;
   wordMeaning.textContent = `Meaning: ${currentWord.meaning}`;
+  wordMeaning.classList.add("hidden");
+  wordMeaningToggle.textContent = "Show meaning";
+  wordMeaningToggle.setAttribute("aria-expanded", "false");
   wordAnswer.value = "";
   setFeedback(wordFeedback, "", "");
   wordAnswer.focus();
@@ -270,6 +282,11 @@ document.querySelector("#wordReveal").addEventListener("click", () => {
   setFeedback(wordFeedback, `${currentWord.kannada} reads as ${currentWord.english}.`, "warn");
 });
 document.querySelector("#wordNext").addEventListener("click", showWord);
+wordMeaningToggle.addEventListener("click", () => {
+  const isHidden = wordMeaning.classList.toggle("hidden");
+  wordMeaningToggle.textContent = isHidden ? "Show meaning" : "Hide meaning";
+  wordMeaningToggle.setAttribute("aria-expanded", String(!isHidden));
+});
 
 window.speechSynthesis?.addEventListener("voiceschanged", () => {});
 
