@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Read Kannada</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Kannada for English readers</p>
+        <h1>Read Kannada</h1>
+      </div>
+      <div class="progress-pill" aria-live="polite">
+        <span id="knownCount">0</span>
+        <span>letters practiced</span>
+      </div>
+    </header>
+
+    <main>
+      <nav class="tabs" aria-label="Learning modes">
+        <button class="tab active" type="button" data-view="script">Script</button>
+        <button class="tab" type="button" data-view="letterQuiz">Letter quiz</button>
+        <button class="tab" type="button" data-view="wordQuiz">Word quiz</button>
+      </nav>
+
+      <section id="script" class="view active" aria-labelledby="scriptTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="scriptTitle">Full Kannada Script</h2>
+            <p>Every letter is shown with its English reading. Use audio to hear the Kannada sound when your browser supports it.</p>
+            <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+          </div>
+          <label class="search-box">
+            <span>Search</span>
+            <input id="scriptSearch" type="search" placeholder="ka, ಅ, vowel...">
+          </label>
+        </div>
+
+        <div class="script-groups" id="scriptGroups"></div>
+      </section>
+
+      <section id="letterQuiz" class="view quiz-view" aria-labelledby="letterQuizTitle">
+        <div class="quiz-layout">
+          <div class="quiz-card">
+            <div class="quiz-meta">
+              <span id="letterQuizType">Letter</span>
+              <button class="icon-button" id="letterSpeak" type="button" aria-label="Play letter audio">Listen</button>
+            </div>
+            <div class="quiz-symbol" id="letterPrompt">ಕ</div>
+            <p class="quiz-hint">Type the English reading, for example <strong>ka</strong>.</p>
+          </div>
+
+          <form class="answer-panel" id="letterForm">
+            <label for="letterAnswer">English version</label>
+            <input id="letterAnswer" autocomplete="off" placeholder="Type transliteration">
+            <button type="submit">Check answer</button>
+            <p class="feedback" id="letterFeedback" aria-live="polite"></p>
+            <div class="answer-actions">
+              <button type="button" class="secondary" id="letterReveal">Reveal</button>
+              <button type="button" class="secondary" id="letterNext">Next</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="wordQuiz" class="view quiz-view" aria-labelledby="wordQuizTitle">
+        <div class="quiz-layout">
+          <div class="quiz-card">
+            <div class="quiz-meta">
+              <span>Simple word</span>
+              <button class="icon-button" id="wordSpeak" type="button" aria-label="Play word audio">Listen</button>
+            </div>
+            <div class="quiz-symbol word" id="wordPrompt">ಅಮ್ಮ</div>
+            <p class="quiz-hint" id="wordMeaning">Meaning: mother</p>
+          </div>
+
+          <form class="answer-panel" id="wordForm">
+            <label for="wordAnswer">Read it in English</label>
+            <input id="wordAnswer" autocomplete="off" placeholder="Type the word reading">
+            <button type="submit">Check answer</button>
+            <p class="feedback" id="wordFeedback" aria-live="polite"></p>
+            <div class="answer-actions">
+              <button type="button" class="secondary" id="wordReveal">Reveal</button>
+              <button type="button" class="secondary" id="wordNext">Next</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
